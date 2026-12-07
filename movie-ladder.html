@@ -448,16 +448,20 @@ html,body{height:100%;overflow:hidden;background:#05080E;margin:0}
 "use strict";
 var S=[{"id": "s1", "d": 7.0, "lines": [{"t": 0.45, "d": 3.13, "cap": "ラダー図エージェントで何ができるのかを、デモで紹介します。", "nocap": false}], "t0": 0.0}, {"id": "s2", "d": 17.87, "lines": [{"t": 0.45, "d": 4.75, "cap": "製造業では、人手不足と技術の継承が、大きな課題になっています。", "nocap": false}, {"t": 5.55, "d": 6.16, "cap": "生産年齢人口は、2070年までに、約3,000万人減ると推計されています。", "nocap": false}, {"t": 12.06, "d": 4.81, "cap": "さらに、ベテランの技術の多くは、文書になっていない暗黙知です。", "nocap": false}], "t0": 7.0}, {"id": "s3", "d": 14.25, "lines": [{"t": 0.45, "d": 3.87, "cap": "設備を動かすPLCのラダープログラムも、その一つです。", "nocap": false}, {"t": 4.67, "d": 4.67, "cap": "ラダーを書いてきたベテランが退職し、プログラムを読める人が社内で減っています。", "nocap": false}, {"t": 9.69, "d": 3.56, "cap": "どこを確かめるべきかは、経験者の頭の中にしかありません。", "nocap": false}], "t0": 24.87}, {"id": "s4", "d": 24.04, "lines": [{"t": 0.45, "d": 4.33, "cap": "このデモの主人公は、セイワ工機 生産技術部の立花さんです。", "nocap": false}, {"t": 5.13, "d": 6.2, "cap": "新しい組立ラインAL-2の立ち上げで、3社の設備メーカーからラダー図が届きました。", "nocap": false}, {"t": 11.68, "d": 5.33, "cap": "立花さんはラダープログラムを書かないので、メーカーごとの開発ツールは使えません。", "nocap": false}, {"t": 17.36, "d": 5.68, "cap": "それでも稼働の前に、社内の規約どおりに書かれているかを確かめたいと考えています。", "nocap": false}], "t0": 39.12}, {"id": "s5", "d": 15.82, "lines": [{"t": 0.45, "d": 3.88, "cap": "ラダーには番号しか書かれておらず、意味は別の資料にあります。", "nocap": false}, {"t": 4.68, "d": 5.13, "cap": "そのため、生成AIに図面を渡すだけでは、もっともらしい誤りが出てしまいます。", "nocap": false}, {"t": 10.16, "d": 4.66, "cap": "ラダー図エージェントは、回路をデータとして読み取り、決まった計算でたどります。", "nocap": false}], "t0": 63.16}, {"id": "s6", "d": 11.0, "lines": [{"t": 0.45, "d": 5.65, "cap": "立花さんは、3社のラダー図と、社内規約のチェック表を渡して、確認を依頼します。", "nocap": false}], "t0": 78.98}, {"id": "s7", "d": 11.0, "lines": [{"t": 0.45, "d": 6.91, "cap": "エージェントは、チェック表の項目ごとに関係する回路を探し、条件をたどって確かめていきます。", "nocap": false}], "t0": 89.98}, {"id": "s8", "d": 17.53, "lines": [{"t": 0.45, "d": 3.84, "cap": "回答です。項目ごとに、判定と根拠が示されます。", "nocap": false}, {"t": 4.64, "d": 6.96, "cap": "搬送装置のラダーでは、非常停止を解除すると、リセット操作なしに運転が再開する回路が見つかりました。", "nocap": false}, {"t": 11.95, "d": 4.58, "cap": "社内の規約では、解除のあとにリセット操作が必要と定めています。", "nocap": false}], "t0": 100.98}, {"id": "s9", "d": 10.45, "lines": [{"t": 0.45, "d": 4.19, "cap": "根拠のページを開くと、ラダー図の原本の該当箇所が表示されます。", "nocap": false}, {"t": 4.99, "d": 4.46, "cap": "答えは毎回同じで、どこから導いたかを、すぐに確かめられます。", "nocap": false}], "t0": 118.51}, {"id": "s10", "d": 14.02, "lines": [{"t": 0.45, "d": 4.28, "cap": "立花さんは、立会いの前に、メーカーへ修正を依頼できました。", "nocap": false}, {"t": 5.08, "d": 3.79, "cap": "動かす前に見つけることで、立ち上げの手戻りを防げます。", "nocap": false}, {"t": 9.22, "d": 3.8, "cap": "ラダー図を読むのは、エージェント。判断するのは、人です。", "nocap": true}], "t0": 128.96}];
 /* 初期化：表記・リングを、全シーンを一度表示した状態で配置する */
+/* 囲み（リング）と吹き出しは、表示中の対象の位置を毎回測って合わせる（フォントの読み込みや入力文の長さで高さが変わるため） */
+var RINGS=[];
+function placeRing(o){ var sr=o.sg.getBoundingClientRect(), r=o.t.getBoundingClientRect(), k=sr.width/1920||1, P=8;
+  var x=(r.left-sr.left)/k, y=(r.top-sr.top)/k, w=r.width/k, h=r.height/k;
+  o.ring.style.left=(x-P)+'px'; o.ring.style.top=(y-P)+'px'; o.ring.style.width=(w+2*P)+'px'; o.ring.style.height=(h+2*P)+'px';
+  o.bu.style.top=(y+h/2-o.bu.offsetHeight/2)+'px'; }
 (function(){
  var st=[].slice.call(document.querySelectorAll('.stage'));
  st.forEach(function(s,i){ s.style.display='block'; s.insertAdjacentHTML('beforeend','<div class="disc">※ 登場する企業・設備・文書・人名はすべて架空です</div><div class="brandmark">Brains Technology</div>'); });
  document.querySelectorAll('.bub[data-for]').forEach(function(bu){
   var sg=bu.closest('.stage'), t=document.getElementById(bu.dataset.for);
   var sr=sg.getBoundingClientRect(), r=t.getBoundingClientRect(), P=8;
-  var ring=document.createElement('div'); ring.className='ring';
-  ring.style.left=(r.left-sr.left-P)+'px'; ring.style.top=(r.top-sr.top-P)+'px';
-  ring.style.width=(r.width+2*P)+'px'; ring.style.height=(r.height+2*P)+'px'; bu.parentNode.insertBefore(ring,bu);
-  bu.style.top=(r.top-sr.top+r.height/2-bu.offsetHeight/2)+'px'; });
+  var ring=document.createElement('div'); ring.className='ring'; bu.parentNode.insertBefore(ring,bu);
+  RINGS.push({sg:sg,t:t,ring:ring,bu:bu}); placeRing(RINGS[RINGS.length-1]); });
  st.forEach(function(s){ s.style.display=''; });
  document.getElementById('stage').insertAdjacentHTML('beforeend','<div class="prog" id="prog" style="z-index:50;width:0"></div>');
 })();
@@ -545,6 +549,7 @@ function seek(t){
     if(/(^|\s)(ring|bub)(\s|$)/.test(it.el.className)) at=Math.max(at, s.id==='s6'?5.6:(s.id==='s8'?L(s,1):s.d*0.35));
     rise(it.el,ease(seg(l,at,0.55))); });
   if(DRAW[s.id]) DRAW[s.id](s,l);
+  RINGS.forEach(function(o){ if(o.sg===s.el) placeRing(o); });
   var o=Math.min(ease(l/0.4),idx===S.length-1?1:ease((s.d-l)/0.4)); s.el.style.opacity=o;
   var c=null; s.lines.forEach(function(x){ if(!x.nocap&&l>=x.t&&l<x.t+x.d+0.25) c=x; });
   if(c&&capOn){ if(capEl.textContent!==c.cap) capEl.textContent=c.cap; capEl.style.opacity=Math.min(ease((l-c.t)/0.2),ease((c.t+c.d+0.25-l)/0.2)); } else capEl.style.opacity=0;
