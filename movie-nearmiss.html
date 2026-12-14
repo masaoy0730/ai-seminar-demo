@@ -65,6 +65,7 @@ body{font-family:'BIZ UDPGothic','BIZ UDPゴシック','Noto Sans CJK JP','Noto 
   border-left:8px solid transparent;border-right:8px solid transparent;border-top:12px solid var(--line);}
 .fdown.t{background:var(--teal);}
 .fdown.t::after{border-top-color:var(--teal);}
+.s5ar::after{bottom:0;}
 
 /* ===== Neuron 画面の再現（neuron-screen-mock） ===== */
 .nscr{position:absolute;left:140px;top:238px;width:1260px;height:646px;background:#F3F5F8;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 3px rgba(255,255,255,.10);color:#1F2A37;}
@@ -264,8 +265,10 @@ video.clip.on{display:block;}
     <div class="item kicker" id="s5k">エージェント検索とは</div>
     <div class="item h2" id="s5t" style="margin-top:18px;">答えが出るまで、検索を自分でくり返す。</div>
     <div class="item fbox" id="s5a" style="position:absolute;left:300px;top:330px;width:620px;justify-content:center;font-size:34px;">目的（困っていること）を伝える</div>
+    <div class="fdown s5ar" id="s5ar0" style="left:608px;top:416px;height:34px;opacity:0;"></div>
     <div id="s5cyc" style="position:absolute;left:300px;top:450px;width:620px;height:360px;"></div>
-    <div class="item fbox" id="s5z" style="position:absolute;left:300px;top:818px;width:620px;justify-content:center;font-size:34px;border-color:var(--teal);background:rgba(45,212,191,.10);">根拠の文書を示しながら、回答</div>
+    <div class="fdown s5ar" id="s5ar1" style="left:608px;top:776px;height:34px;opacity:0;"></div>
+    <div class="item fbox" id="s5z" style="position:absolute;left:300px;top:810px;width:620px;justify-content:center;font-size:34px;border-color:var(--teal);background:rgba(45,212,191,.10);">根拠の文書を示しながら、回答</div>
     <div class="item" id="s5note" style="position:absolute;left:1120px;top:430px;width:660px;">
       <div class="pcard">
         <div class="h3" style="font-size:36px;line-height:1.55;">探す言葉は、<span class="tealc">AIが考えます</span>。</div>
@@ -303,7 +306,7 @@ video.clip.on{display:block;}
           <div id="s6txt" style="font-size:25px;line-height:1.74;color:#1F2A37;display:inline;"></div><span class="ncur" id="s6cur" style="height:28px;"></span>
           <div style="position:absolute;left:22px;right:22px;bottom:14px;display:flex;align-items:center;gap:20px;font-size:18px;color:#5B6878;">
             <span><span style="display:inline-block;width:38px;height:20px;border-radius:10px;background:#4A90C8;vertical-align:-4px;position:relative;"><span style="position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;"></span></span>　エージェントモード</span>
-            <span>モデル <span class="nopt">▾</span></span><span>推論の努力 <span class="nopt">高 ▾</span></span>
+            <span>モデル <span class="nopt">Opus 5.5 ▾</span></span><span>推論の努力 <span class="nopt">高 ▾</span></span>
             <span style="flex:1"></span>
             <span id="s6btn" style="position:relative;width:46px;height:46px;border-radius:50%;background:#8FB6DA;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;">➤<span class="nring" id="s6ring" style="left:-9px;top:-9px;right:-9px;bottom:-9px;border-radius:50%;"></span></span>
           </div>
@@ -404,7 +407,7 @@ video.clip.on{display:block;}
           <div id="s9txt" style="font-size:24px;line-height:1.74;color:#1F2A37;display:inline;"></div><span class="ncur" id="s9cur" style="height:28px;"></span>
           <div style="position:absolute;left:22px;right:22px;bottom:14px;display:flex;align-items:center;gap:20px;font-size:18px;color:#5B6878;">
             <span><span style="display:inline-block;width:38px;height:20px;border-radius:10px;background:#4A90C8;vertical-align:-4px;position:relative;"><span style="position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;"></span></span>　エージェントモード</span>
-            <span>モデル <span class="nopt">▾</span></span><span>推論の努力 <span class="nopt">高 ▾</span></span>
+            <span>モデル <span class="nopt">Opus 5.5 ▾</span></span><span>推論の努力 <span class="nopt">高 ▾</span></span>
             <span style="flex:1"></span>
             <span id="s9btn" style="position:relative;width:46px;height:46px;border-radius:50%;background:#8FB6DA;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;">➤<span class="nring" id="s9ring" style="left:-9px;top:-9px;right:-9px;bottom:-9px;border-radius:50%;"></span></span>
           </div>
@@ -647,10 +650,10 @@ function scroll(innerId,clipId,l,at,len){
     html+='<div class="s5st fbox" style="position:absolute;left:0;top:'+(i*120)+'px;width:620px;justify-content:center;font-size:32px;opacity:0;">'+s+'</div>';
     if(i<steps.length-1) html+='<div class="fdown s5ar" style="left:308px;top:'+(i*120+86)+'px;height:34px;opacity:0;"></div>';
   });
-  html+='<svg id="s5loop" width="170" height="320" style="position:absolute;left:626px;top:34px;overflow:visible;opacity:0;">'
-    +'<path id="s5path" d="M 20 10 C 150 10 150 290 20 290" fill="none" stroke="#2DD4BF" stroke-width="4"/>'
+  html+='<svg id="s5loop" width="170" height="280" style="position:absolute;left:626px;top:33px;overflow:visible;opacity:0;">'
+    +'<path id="s5path" d="M 20 10 C 150 10 150 250 20 250" fill="none" stroke="#2DD4BF" stroke-width="4"/>'
     +'<path d="M 34 2 L 18 10 L 34 18 Z" fill="#2DD4BF"/></svg>';
-  html+='<div id="s5lp" style="position:absolute;left:666px;top:170px;font-size:26px;font-weight:700;color:var(--teal);opacity:0;white-space:nowrap;">くり返す</div>';
+  html+='<div id="s5lp" style="position:absolute;left:666px;top:145px;font-size:26px;font-weight:700;color:var(--teal);opacity:0;white-space:nowrap;">くり返す</div>';
   h.innerHTML=html;
 })();
 // S7 確認候補5件
@@ -869,7 +872,7 @@ var DRAW={
  },
  s5:function(l,d){
    rise(q("s5k"),l,0.2,0.5); rise(q("s5t"),l,0.4,0.7);
-   rise(q("s5a"),l,1.36,0.6,16);
+   rise(q("s5a"),l,1.36,0.6,16); fade(q("s5ar0"),l,4.30,0.4);
    each("#s5cyc .s5st",function(e,i){ rise(e,l,4.54+i*1.1,0.5,16); });
    each("#s5cyc .s5ar",function(e,i){ fade(e,l,5.4+i*1.1,0.4); });
    var pth=q("s5path"), sv=q("s5loop");
@@ -880,7 +883,7 @@ var DRAW={
    }
    fade(q("s5lp"),l,9.21,0.5);
    rise(q("s5note"),l,9.96,0.8);
-   rise(q("s5z"),l,12.98,0.7,16);
+   fade(q("s5ar1"),l,12.80,0.4); rise(q("s5z"),l,12.98,0.7,16);
  },
  s6:function(l,d){
    rise(q("s6k"),l,0.2,0.5); rise(q("s6t"),l,0.4,0.6); fade(q("s6scr"),l,0.89,0.6);
